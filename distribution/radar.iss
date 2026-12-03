@@ -17,8 +17,8 @@ VersionInfoCompany={#PublisherName}
 SignTool=radar
 SignedUninstaller=yes
 #endif
-AppVersion=0.8.5
-AppVerName=Radar de Leilões 0.8.5
+AppVersion=0.8.6
+AppVerName=Radar de Leilões 0.8.6
 DefaultDirName={localappdata}\Programs\RadarLeiloes
 DefaultGroupName=Radar de Leilões
 DisableProgramGroupPage=yes
@@ -26,7 +26,7 @@ PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 MinVersion=10.0
 OutputDir={#Output}
-OutputBaseFilename=Instalar-Radar-de-Leiloes-0.8.5-Windows
+OutputBaseFilename=Instalar-Radar-de-Leiloes-0.8.6-Windows
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -35,7 +35,7 @@ UninstallDisplayIcon={app}\Radar.exe
 CloseApplications=yes
 RestartApplications=no
 UninstallDisplayName=Radar de Leilões
-VersionInfoVersion=0.8.5.0
+VersionInfoVersion=0.8.6.0
 VersionInfoDescription=Instalador do Radar de Leilões
 WizardSizePercent=110
 DisableWelcomePage=no
@@ -45,6 +45,12 @@ Name: "brazilianportuguese"; MessagesFile: "compiler:Languages\BrazilianPortugue
 
 [Tasks]
 Name: "desktopicon"; Description: "Criar um ícone na área de trabalho"; GroupDescription: "Atalhos:"; Flags: checkedonce
+
+[InstallDelete]
+; These modules moved into the Notifications package in version 0.8.6.
+Type: files; Name: "{app}\app\notifications.py"
+Type: files; Name: "{app}\app\favorite_notifications.py"
+Type: files; Name: "{app}\app\favorite_changes.py"
 
 [Files]
 Source: "{#Bootstrapper}"; Flags: dontcopy
