@@ -6,6 +6,8 @@ Programa para Windows que reúne anúncios de imóveis em leilão, acompanha alt
 
 Veja em **37 segundos** como montar uma busca, salvar imóveis nos favoritos e acompanhar mudanças nos leilões. A demonstração usa anúncios fictícios, com narração e legendas em português.
 
+https://github.com/user-attachments/assets/1909d05a-0a5f-4eca-b6f0-c873f2b980fd
+
 **[Baixar o Radar para Windows (.exe)](https://github.com/pedrocendon/radar-de-leiloes/releases/download/v0.8.6/Instalar-Radar-de-Leiloes-0.8.6-Windows.exe)**
 
 ### Apresentação completa
