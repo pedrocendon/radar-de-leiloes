@@ -186,7 +186,7 @@ def run(base,notify=lambda x:None,client=None):
     known={r['url'] for r in store.rows()}
     for s in seeds:
         if canonical(s['url']) not in known:store.put(s['source'],s['url'],s,'referencia_planilha','Ainda não confirmado no site',config.get('property_overrides'))
-    from notifications import Notifications
+    from Notifications import Notifications
     notifications=Notifications(store);notifications.begin(config)
     for source in config['sources']:
         sid=source['id'];notify('Consultando '+source['name'])

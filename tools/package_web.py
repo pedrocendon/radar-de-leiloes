@@ -6,8 +6,9 @@ from pathlib import Path
 BASE=Path(__file__).resolve().parent.parent
 FILES=['requirements.txt','requirements-web.txt','Dockerfile.web','.dockerignore','compose.web.yml',
        'INICIAR-WEB.cmd','CRIAR-CONVITE-WEB.cmd','LEIA-ME-WEB.txt',
-       'collectors.py','engine.py','friendly_ui.py','app.py','notifications.py','favorite_notifications.py',
-       'favorite_changes.py','portable_excel.py','xlsx_export.py','version.py','config.example.json',
+       'collectors.py','engine.py','friendly_ui.py','app.py','portable_excel.py','xlsx_export.py','version.py','config.example.json',
+       'Notifications/__init__.py','Notifications/Notifications.py','Notifications/favorite_notifications.py',
+       'Notifications/favorite_changes.py','Runs/__init__.py','Runs/__main__.py','Runs/runs.py',
        'ui/index.html','ui/ui.js','ui/style.css','docs/WEB.md','docs/VALIDACAO-WEB.md','docs/SEGURANCA-2026-10-19.md','test_web.py',
        'web/__init__.py','web/accounts.py','web/network.py','web/runtime.py','web/server.py','web/manage.py',
        'web/index.html','web/login.html','web/login.js','web/web.js','web/web.css','web/Caddyfile','tools/package_web.py']

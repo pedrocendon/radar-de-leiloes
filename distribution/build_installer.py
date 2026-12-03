@@ -42,8 +42,20 @@ with zipfile.ZipFile(DOWNLOAD/'webview2.nupkg') as archive:
 (PAYLOAD/'runtime/python313._pth').write_text('python313.zip\n.\n../app\nLib/site-packages\n',encoding='utf-8')
 sqlite_version=subprocess.check_output([str(PAYLOAD/'runtime/python.exe'),'-c','import sqlite3;print(sqlite3.sqlite_version)'],text=True).strip()
 if sqlite_version!='3.54.1':raise RuntimeError('A compilação não carregou o SQLite corrigido.')
-for name in ['app.py','collectors.py','engine.py','friendly_ui.py','xlsx_export.py','portable_excel.py','updater.py','version.py','startup.py','notifications.py','favorite_notifications.py','favorite_changes.py']:
-    shutil.copy2(SOURCE/name,PAYLOAD/'app'/name)
+app_files = [
+    'app.py', 'collectors.py', 'engine.py', 'friendly_ui.py', 'xlsx_export.py',
+    'portable_excel.py', 'updater.py', 'version.py', 'startup.py',
+    'Notifications/__init__.py', 'Notifications/Notifications.py',
+    'Notifications/favorite_notifications.py', 'Notifications/favorite_changes.py',
+    'Runs/__init__.py', 'Runs/__main__.py', 'Runs/runs.py',
+]
+for name in app_files:
+    destination = PAYLOAD / 'app' / name
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(SOURCE / name, destination)
+# A reused build directory may still contain the copies from the old layout.
+for name in ('notifications.py', 'favorite_notifications.py', 'favorite_changes.py'):
+    (PAYLOAD / 'app' / name).unlink(missing_ok=True)
 shutil.copy2(DIST/'desktop.py',PAYLOAD/'app/desktop.py')
 for name in ['ui.js','index.html','style.css']:
     content=(SOURCE/'ui'/name).read_text(encoding='utf-8')

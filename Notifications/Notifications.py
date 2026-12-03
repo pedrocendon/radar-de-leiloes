@@ -27,7 +27,7 @@ class Notifications:
                 db.execute("INSERT INTO notification_settings VALUES(1,1,'')")
                 self._baseline(db)
 
-        from favorite_notifications import FavoriteNotifications
+        from .favorite_notifications import FavoriteNotifications
         self.favorites = FavoriteNotifications(store)
 
     def _baseline(self, db):

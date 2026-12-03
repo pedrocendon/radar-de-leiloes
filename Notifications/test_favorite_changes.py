@@ -5,9 +5,9 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 from engine import ident, Store, run
-from notifications import Notifications
-from favorite_changes import situation
-import test_favorite_notifications as helpers
+from Notifications import Notifications
+from Notifications.favorite_changes import situation
+from Notifications import test_favorite_notifications as helpers
 
 
 class FavoriteChangeTests(unittest.TestCase):

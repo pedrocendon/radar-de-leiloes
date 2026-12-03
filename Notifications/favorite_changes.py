@@ -4,8 +4,8 @@ import re
 from datetime import datetime
 from collectors import norm, now
 from engine import dump
-from favorite_notifications import stage_date, upcoming
-import favorite_notifications
+from . import favorite_notifications
+from .favorite_notifications import stage_date, upcoming
 
 
 KINDS = {'favorite_rescheduled': 'date_changes', 'favorite_status': 'status_changes'}

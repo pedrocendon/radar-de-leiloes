@@ -1,26 +1,9 @@
-import argparse,os
+import argparse
 from pathlib import Path
-from engine import Store,load,run,export
+from engine import Store,load,export
 from collectors import canonical,now,browser_text
+from Runs.runs import run_locked
 BASE=Path(__file__).resolve().parent
-
-def run_locked(base,notify=print):
-    # OS-released lock survives crashes safely; no stale lockfile rejection.
-    lock=Path(base)/'data/consulta.lock';lock.parent.mkdir(exist_ok=True)
-    with lock.open('a+b') as f:
-        f.seek(0);f.write(b'0');f.flush();f.seek(0)
-        try:
-            if os.name=='nt':
-                import msvcrt
-                msvcrt.locking(f.fileno(),msvcrt.LK_NBLCK,1)
-            else:
-                import fcntl
-                fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        except OSError:raise RuntimeError('Outra consulta já está em execução.')
-        try:return run(base,notify)
-        finally:
-            if os.name=='nt':f.seek(0);msvcrt.locking(f.fileno(),msvcrt.LK_UNLCK,1)
-            else:fcntl.flock(f,fcntl.LOCK_UN)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--once',action='store_true');p.add_argument('--export',action='store_true');p.add_argument('--smoke',action='store_true');p.add_argument('--import-text');p.add_argument('--url');args=p.parse_args()

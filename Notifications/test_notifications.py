@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from engine import Store, run
-from notifications import Notifications
+from Notifications import Notifications
 
 
 class NotificationTests(unittest.TestCase):

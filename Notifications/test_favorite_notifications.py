@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 from collectors import TZ
 from engine import Store, ident
-from notifications import Notifications
+from Notifications import Notifications
 
 
 class FavoriteNotificationTests(unittest.TestCase):
@@ -14,7 +14,7 @@ class FavoriteNotificationTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.store = Store(Path(self.temp.name)/'data.sqlite')
         self.current = datetime(2026, 10, 16, 12, tzinfo=TZ)
-        self.clock = patch('favorite_notifications.clock', side_effect=lambda:self.current);self.clock.start()
+        self.clock = patch('Notifications.favorite_notifications.clock', side_effect=lambda:self.current);self.clock.start()
         self.time = patch('engine.now', side_effect=lambda:self.current.isoformat());self.time.start()
         self.config = {'sources':[{'id':'x','enabled':True},{'id':'y','enabled':True}], 'filters':{'cities':['Outra cidade']}}
         self.data = dict(title='FAVORITO DE TESTE', city='São Paulo', uf='SP', origin='site', auction_external_id='A',

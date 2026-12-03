@@ -17,8 +17,12 @@ jobs:
           python -m pip --isolated --disable-pip-version-check install --only-binary=:all: --index-url https://pypi.org/simple pip==26.2
       - run: >-
           python -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple -r requirements-dev.txt
-      - run: python run.py --prepare
-      - run: python -m unittest test_monitor test_interface test_portable_excel test_security test_updater test_native_updater test_startup test_notifications test_favorite_notifications test_favorite_changes -v
+      - run: python -m Runs --prepare
+      - run: >-
+          python -m unittest test_monitor test_interface test_portable_excel test_security
+          test_updater test_native_updater test_startup Runs.test_runs
+          Notifications.test_notifications Notifications.test_favorite_notifications
+          Notifications.test_favorite_changes -v
       - run: node test_price.cjs
       - run: node test_locations.cjs
   web:

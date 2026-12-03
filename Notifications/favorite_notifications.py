@@ -66,7 +66,7 @@ class FavoriteNotifications:
             for name in ('date_changes', 'status_changes'):
                 if name not in columns:
                     db.execute(f'ALTER TABLE favorite_notice_settings ADD COLUMN {name} INTEGER NOT NULL DEFAULT 1')
-        from favorite_changes import FavoriteChanges
+        from .favorite_changes import FavoriteChanges
         self.changes = FavoriteChanges(store)
 
     def settings(self):

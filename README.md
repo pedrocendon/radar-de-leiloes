@@ -10,6 +10,8 @@ https://github.com/user-attachments/assets/cc293606-4032-4a14-be34-93bd9d7b418a
 
 *Apresentação atualizada em 19 de outubro de 2026, com telas da versão 0.8.5, dados fictícios e narração sintética. Os eventos dos avisos foram simulados para demonstrar o funcionamento.*
 
+[Ver as capturas por funcionalidade](#telas-do-radar)
+
 ## Versão web para várias contas
 
 O Radar também tem uma primeira versão web com login por convite, dados separados por conta, favoritos, avisos no painel, buscas agendadas no servidor e download de Excel/CSV. [Instalação, uso e hospedagem](docs/WEB.md). Para teste local no Windows, abra `INICIAR-WEB.cmd` e depois `CRIAR-CONVITE-WEB.cmd` (requer Python). O pacote não inclui contas ou dados de usuários.
@@ -51,6 +53,95 @@ Consulte o [guia de uso](docs/COMO-USAR.txt). Na versão 0.8, use **Atualizaçõ
 - Separação entre imóveis, anúncios, leilões e suas etapas; possíveis duplicidades são sinalizadas.
 - Excel, CSV e JSON; valores calculados são diferenciados das informações da fonte.
 
+### Telas do Radar
+
+Abra o recurso que você quer ver. As capturas mostram a versão 0.8.5 com imóveis e avisos fictícios.
+
+<details>
+<summary>Painel de imóveis e planilha Excel</summary>
+
+Em **Imóveis acompanhados**, use **Buscar novidades** para consultar os sites e **Abrir planilha** para ver os resultados no Excel.
+
+![Painel do Radar com imóveis acompanhados e os botões Buscar novidades e Abrir planilha](docs/imagens/painel.png)
+
+</details>
+
+<details>
+<summary>Filtros e sugestões de cidades</summary>
+
+Em **Minha busca**, defina a localização, o tipo de imóvel, o valor do lance, o desconto e as datas. Ao digitar uma cidade, o Radar mostra sugestões.
+
+![Tela Minha busca com filtros de localização, tipo de imóvel, valores em reais, desconto e datas](docs/imagens/minha-busca.png)
+
+![Sugestões de cidades de São Paulo ao digitar no campo Cidades](docs/imagens/sugestoes-de-cidades.png)
+
+</details>
+
+<details>
+<summary>Detalhes do imóvel e etapas do leilão</summary>
+
+Em **Ver detalhes**, confira avaliação, ocupação, lance e data de cada etapa, além dos links fornecidos pela fonte.
+
+![Detalhes de um imóvel de demonstração, com avaliação, ocupação e etapas do leilão](docs/imagens/detalhes-do-imovel.png)
+
+</details>
+
+<details>
+<summary>Favoritos</summary>
+
+Use **Favoritar** nos anúncios que quer acompanhar. Seus imóveis salvos ficam na aba **Favoritos**.
+
+![Aba Favoritos com campo de pesquisa e dois anúncios salvos](docs/imagens/favoritos.png)
+
+</details>
+
+<details>
+<summary>Avisos de novos imóveis no Windows</summary>
+
+Em **Configurações**, ative os avisos de imóveis que atendem à sua busca. O botão **Enviar aviso de teste** ajuda a conferir se a notificação chega no Windows. [Como configurar](docs/NOTIFICACOES.md)
+
+![Configurações com a opção de avisar sobre novos imóveis e o botão Enviar aviso de teste](docs/imagens/configurar-avisos.png)
+
+</details>
+
+<details>
+<summary>Avisos de queda de preço, mudança de data e suspensão</summary>
+
+Em **Avisos**, confira o motivo de cada notificação. Quando o Radar identifica uma mudança, o histórico mostra os valores ou datas registrados.
+
+![Histórico de avisos com um leilão suspenso e uma alteração de data](docs/imagens/avisos.png)
+
+![Aviso de favorito cujo lance caiu de R$ 480.000,00 para R$ 430.000,00](docs/imagens/queda-de-preco.png)
+
+</details>
+
+<details>
+<summary>Busca automática</summary>
+
+Na parte inferior de **Minha busca**, escolha o intervalo, marque **Ativar busca automática** e clique em **Salvar repetição**.
+
+![Configuração de busca automática com repetição a cada seis horas](docs/imagens/busca-automatica.png)
+
+</details>
+
+<details>
+<summary>Inicialização com o Windows e execução em segundo plano</summary>
+
+Em **Configurações**, marque **Iniciar o Radar automaticamente com o Windows** para que ele fique disponível perto do relógio ao entrar na sua conta.
+
+![Configurações de inicialização com o Windows e de buscas em segundo plano](docs/imagens/iniciar-com-windows.png)
+
+</details>
+
+<details>
+<summary>Atualizações pelo Radar</summary>
+
+Em **Atualizações**, confira a versão instalada e use **Verificar agora** para buscar uma versão nova.
+
+![Tela Atualizações do Radar com a versão instalada e o botão Verificar agora](docs/imagens/atualizacoes.png)
+
+</details>
+
 ## Fontes e limites
 
 | Fonte | Implementação atual |
@@ -73,17 +164,17 @@ Requisitos: Python 3.12 ou superior, necessário para as proteções do SQLite. 
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip --isolated --disable-pip-version-check install --only-binary=:all: --index-url https://pypi.org/simple pip==26.2
 .\.venv\Scripts\python.exe -m pip --isolated install --only-binary=:all: --index-url https://pypi.org/simple -r requirements-dev.txt
-.\.venv\Scripts\python.exe run.py
+.\.venv\Scripts\python.exe -m Runs
 ```
 
-Esse comando abre a interface no navegador local. A **janela própria do Windows** é incluída na versão compilada, conforme [instruções de compilação](docs/BUILD.md). A exportação padrão deste comando usa XlsxWriter e não exige Codex ou Node.js.
+Esse comando abre a interface no navegador local. `python run.py` também funciona como atalho. A **janela própria do Windows** é incluída na versão compilada, conforme [instruções de compilação](docs/BUILD.md). A exportação padrão deste comando usa XlsxWriter e não exige Codex ou Node.js.
 
 Outros comandos:
 
 ```powershell
-python run.py --prepare
-python run.py --once
-python run.py --export
+python -m Runs --prepare
+python -m Runs --once
+python -m Runs --export
 ```
 
 `--prepare` cria `config.json` e `references.json` vazios de preferências pessoais, sem substituir arquivos existentes. Edite `config.json` para configurar fontes adicionais compatíveis ou implemente um novo leitor em `collectors.py`.
@@ -91,8 +182,9 @@ python run.py --export
 ## Testes
 
 ```powershell
-python run.py --prepare
+python -m Runs --prepare
 python -m unittest test_monitor test_interface test_portable_excel test_security -v
+python -m unittest Runs.test_runs Notifications.test_notifications Notifications.test_favorite_notifications Notifications.test_favorite_changes -v
 node test_price.cjs
 node test_locations.cjs
 ```
@@ -106,6 +198,8 @@ Node.js 18 ou superior é necessário somente para os testes JavaScript. O módu
 | `collectors.py` | Consulta e interpretação de fontes |
 | `engine.py` | SQLite, filtros, favoritos, histórico e consolidação |
 | `friendly_ui.py` e `ui/` | Serviço local e interface |
+| `Notifications/` | Avisos de imóveis e favoritos, com os testes correspondentes |
+| `Runs/` | Comandos de execução, controle de consultas simultâneas e testes |
 | `portable_excel.py` | Planilha distribuída com o programa |
 | `distribution/` | Janela Windows, ícone e instalador |
 | `config.example.json` | Configuração inicial sem preferências pessoais |

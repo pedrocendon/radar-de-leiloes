@@ -100,7 +100,7 @@ class Service:
         self.closed=threading.Event()
         self.updater=None
         self.startup=None
-        from notifications import Notifications
+        from Notifications import Notifications
         self.notifications=Notifications(self.store)
         self.notifications.begin(config)
         self.notifications_supported=False
@@ -196,7 +196,7 @@ class Service:
                 return {'ok':True,'id':listing_id,'favorite':enabled,'favorited_at':at}
             elif action=='search':
                 if not any(s.get('enabled',True) for s in load(self.base/'config.json')['sources']):raise ValueError('Selecione pelo menos um site em Sites consultados antes de buscar.')
-                from app import run_locked
+                from Runs.runs import run_locked
                 self.start('search',lambda:run_locked(self.base,self.note))
             elif action=='export':self.start('export',lambda:export(self.base))
             elif action=='filters':

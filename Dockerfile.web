@@ -3,7 +3,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 RADAR_PORTABLE_EXCEL=1 RADAR_WE
 WORKDIR /app
 COPY requirements.txt requirements-web.txt ./
 RUN python -m pip --isolated --disable-pip-version-check install --no-cache-dir --only-binary=:all: --index-url https://pypi.org/simple pip==26.2 && python -m pip --isolated install --no-cache-dir --only-binary=:all: --index-url https://pypi.org/simple -r requirements-web.txt && useradd --uid 10001 --create-home radar && mkdir /data && chown radar:radar /data
-COPY collectors.py engine.py friendly_ui.py notifications.py favorite_notifications.py favorite_changes.py portable_excel.py xlsx_export.py version.py ./
+COPY collectors.py engine.py friendly_ui.py portable_excel.py xlsx_export.py version.py ./
+COPY Notifications/ Notifications/
+COPY Runs/ Runs/
 COPY config.example.json ./
 COPY ui/ ui/
 COPY web/ web/
